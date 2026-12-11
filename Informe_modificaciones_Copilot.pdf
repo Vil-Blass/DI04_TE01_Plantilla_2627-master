@@ -1,0 +1,365 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 885 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(INFORME DE MODIFICACIONES REALIZADAS) Tj
+0 -24 Td
+/F1 11 Tf
+(Proyecto: DI04_TE01_Plantilla_2627) Tj
+0 -15 Td
+(Fecha de elaboracion: 11 de diciembre de 2026) Tj
+0 -15 Td
+0 -12 Td
+ /F1 12 Tf
+(RESUMEN) Tj
+0 -15 Td
+/F1 11 Tf
+(El trabajo realizado comprende la implementacion del flujo de exportacion) Tj
+0 -15 Td
+(de informes PDF, la integracion de Firebase y la correccion del acceso) Tj
+0 -15 Td
+(autenticado a Firestore.) Tj
+0 -15 Td
+0 -12 Td
+(Alcance principal:) Tj
+0 -15 Td
+(- Generacion de PDF con Angular, Express y Puppeteer.) Tj
+0 -15 Td
+(- Construccion del HTML del informe y graficas Chart.js.) Tj
+0 -15 Td
+(- Configuracion y comprobacion de reglas de seguridad Firestore.) Tj
+0 -15 Td
+(- Autenticacion por correo electronico y contrasena.) Tj
+0 -15 Td
+(- Reversion temporal de cambios posteriores que dejaron la app en blanco.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 984 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(1. EXPORTACION DE INFORMES PDF) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(InformeService) Tj
+0 -15 Td
+(- Coordina HTML, peticion HTTP y descarga del Blob PDF.) Tj
+0 -15 Td
+(- Solicita POST /api/informe al servidor configurado.) Tj
+0 -15 Td
+(- Genera un nombre con fecha: informe_restaurantes_YYYY-MM-DD.pdf.) Tj
+0 -15 Td
+0 -12 Td
+(InformeHtmlService) Tj
+0 -15 Td
+(- Construye un documento HTML independiente y autocontenido.) Tj
+0 -15 Td
+(- Incluye portada, fecha, filtros y tabla de restaurantes.) Tj
+0 -15 Td
+(- Inserta las graficas Base64 en una rejilla de dos columnas.) Tj
+0 -15 Td
+(- Escapa los datos antes de incluirlos en el HTML.) Tj
+0 -15 Td
+0 -12 Td
+(GraficosInformeService) Tj
+0 -15 Td
+(- Crea graficas temporales con Chart.js.) Tj
+0 -15 Td
+(- Captura territorios, distinciones, tipos y localidades.) Tj
+0 -15 Td
+(- Convierte los canvas a imagenes PNG Base64.) Tj
+0 -15 Td
+(- Destruye cada instancia de Chart para liberar recursos.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 809 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(2. SERVIDOR EXPRESS Y PUPPETEER) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(server/index.ts) Tj
+0 -15 Td
+(- Sustituido o completado el servidor en TypeScript.) Tj
+0 -15 Td
+(- Express acepta JSON hasta 25 MB para informes con graficas.) Tj
+0 -15 Td
+(- Habilitado CORS para llamadas desde Ionic/Angular.) Tj
+0 -15 Td
+(- Puppeteer inicia Chromium una sola vez y reutiliza el navegador.) Tj
+0 -15 Td
+(- POST /api/informe valida que exista el campo html.) Tj
+0 -15 Td
+(- Devuelve HTTP 400 si falta html y HTTP 500 ante errores controlados.) Tj
+0 -15 Td
+(- Genera A4, fondo, margenes, cabecera y pie con numeracion.) Tj
+0 -15 Td
+(- Convierte Uint8Array a Buffer y responde application/pdf.) Tj
+0 -15 Td
+(- Cierra siempre la pagina Puppeteer y Chromium al detener el servidor.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 910 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(3. FIREBASE, AUTENTICACION Y FIRESTORE) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(Configuracion) Tj
+0 -15 Td
+(- Se centralizo firebaseConfig para desarrollo y produccion.) Tj
+0 -15 Td
+(- environment.ts y environment.prod.ts comparten el mismo objeto Firebase.) Tj
+0 -15 Td
+(- Se elimino una credencial Firebase/contraseña incrustada de la solucion.) Tj
+0 -15 Td
+0 -12 Td
+(Reglas Firestore) Tj
+0 -15 Td
+(- restaurantesColeccion permite lectura y escritura solo con request.auth.) Tj
+0 -15 Td
+(- Cualquier otra ruta se deniega explicitamente.) Tj
+0 -15 Td
+0 -12 Td
+(AppComponent) Tj
+0 -15 Td
+(- Se anadio onAuthStateChanged para esperar la restauracion de sesion.) Tj
+0 -15 Td
+(- Se creo login con correo electronico y contrasena.) Tj
+0 -15 Td
+(- Se muestran estados de carga, error y acceso.) Tj
+0 -15 Td
+(- Los usuarios autenticados habilitan la aplicacion y las rutas.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 798 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(4. CAMBIOS DE INTERFAZ Y DATOS) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(home.page.ts) Tj
+0 -15 Td
+(- Integrado el flujo de exportacion PDF.) Tj
+0 -15 Td
+(- Se coordino la obtencion de filtros y restaurantes.) Tj
+0 -15 Td
+(- Se corrigio la comprobacion y alta de documentos en la coleccion.) Tj
+0 -15 Td
+0 -12 Td
+(RestauranteService) Tj
+0 -15 Td
+(- getAll obtiene todos los documentos con su id.) Tj
+0 -15 Td
+(- deleteAll elimina todos los documentos.) Tj
+0 -15 Td
+(- addAll registra multiples restaurantes.) Tj
+0 -15 Td
+(- add y delete gestionan elementos individuales.) Tj
+0 -15 Td
+0 -12 Td
+(La interfaz incorpora una ruta de acceso antes de habilitar las operaciones) Tj
+0 -15 Td
+(de Firestore y conserva la vista de informes para usuarios autenticados.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 1185 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(5. ARCHIVOS MODIFICADOS Y REVISIONES) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(Fuentes principales:) Tj
+0 -15 Td
+(- src/app/services/informe.service.ts) Tj
+0 -15 Td
+(- src/app/services/informe-html.service.ts) Tj
+0 -15 Td
+(- src/app/services/graficos-informe.service.ts) Tj
+0 -15 Td
+(- src/app/services/restaurante.service.ts) Tj
+0 -15 Td
+(- src/app/home/home.page.ts) Tj
+0 -15 Td
+(- src/app/home/home.page.html) Tj
+0 -15 Td
+(- src/app/app.component.ts) Tj
+0 -15 Td
+(- src/app/app.component.html) Tj
+0 -15 Td
+(- src/app/app.component.scss) Tj
+0 -15 Td
+(- src/app/app.component.spec.ts) Tj
+0 -15 Td
+(- src/environments/environment.ts) Tj
+0 -15 Td
+(- src/environments/environment.prod.ts) Tj
+0 -15 Td
+(- src/environments/firebase.config.ts) Tj
+0 -15 Td
+(- server/index.ts) Tj
+0 -15 Td
+(- firestore.rules) Tj
+0 -15 Td
+0 -12 Td
+(Reversiones:) Tj
+0 -15 Td
+(- Se retiro el bloqueo temporal de arranque de la aplicacion.) Tj
+0 -15 Td
+(- Se restauraron el arranque original y los entornos anteriores.) Tj
+0 -15 Td
+(- Se retiro el formulario de acceso temporal introducido en una revision.) Tj
+0 -15 Td
+(- Se restauro la configuracion de puerto previa.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 1266 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+ /F1 16 Tf
+(6. ARTEFACTOS DE ARQUITECTURA) Tj
+0 -24 Td
+/F1 11 Tf
+0 -12 Td
+(Se generaron documentos de rearquitectura en) Tj
+0 -15 Td
+(.github/modernize/rearchitecture/artifacts:) Tj
+0 -15 Td
+(- arquitectura, estructura y stack tecnologico.) Tj
+0 -15 Td
+(- modelo de datos y grafo de unidades.) Tj
+0 -15 Td
+(- limites de migracion y modulos compartidos.) Tj
+0 -15 Td
+(- contratos de conexion y estado compartido.) Tj
+0 -15 Td
+(- unidades: arranque, catalogo, modal de restaurante y exportacion PDF.) Tj
+0 -15 Td
+0 -12 Td
+ /F1 12 Tf
+(7. VERIFICACION Y ESTADO) Tj
+0 -15 Td
+/F1 11 Tf
+0 -12 Td
+(- Se detectaron y corrigieron problemas de compilacion relacionados con) Tj
+0 -15 Td
+(  Firebase Auth y Firestore.) Tj
+0 -15 Td
+(- Se resolvio el origen del navegador en blanco restaurando el arranque.) Tj
+0 -15 Td
+(- No se pudo ejecutar un navegador de pruebas ni iniciar la suite por falta) Tj
+0 -15 Td
+(  de permiso en la ejecucion.) Tj
+0 -15 Td
+(- La carpeta no era un repositorio Git; no se inicializo ni se creo commit.) Tj
+0 -15 Td
+0 -12 Td
+ /F1 12 Tf
+(NOTA DE SEGURIDAD) Tj
+0 -15 Td
+/F1 11 Tf
+(Se recomienda habilitar Correo/contraseña en Firebase Authentication y) Tj
+0 -15 Td
+(desplegar las reglas locales al proyecto correcto.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000154 00000 n 
+0000000281 00000 n 
+0000001217 00000 n 
+0000001344 00000 n 
+0000002379 00000 n 
+0000002506 00000 n 
+0000003366 00000 n 
+0000003494 00000 n 
+0000004456 00000 n 
+0000004585 00000 n 
+0000005435 00000 n 
+0000005564 00000 n 
+0000006802 00000 n 
+0000006931 00000 n 
+0000008250 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+8321
+%%EOF

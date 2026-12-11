@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Permite acceso a los documentos de la colección restaurantesColeccion
+    match /restaurantesColeccion/{documentId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Deniega el acceso a cualquier otro documento
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

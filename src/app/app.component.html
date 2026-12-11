@@ -1,0 +1,53 @@
+<ion-app>
+  @if (!authReady()) {
+    <ion-content class="ion-padding">
+      <ion-spinner aria-label="Comprobando sesión"></ion-spinner>
+    </ion-content>
+  } @else if (user()) {
+    <ion-router-outlet></ion-router-outlet>
+  } @else {
+    <ion-content class="ion-padding">
+      <ion-card style="max-width: 28rem; margin: 15vh auto;">
+        <ion-card-header>
+          <ion-card-title>Iniciar sesión</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <form (ngSubmit)="iniciarSesion()">
+            <ion-input
+              label="Correo electrónico"
+              labelPlacement="stacked"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              autocomplete="username"
+              required
+            ></ion-input>
+            <ion-input
+              class="ion-margin-top"
+              label="Contraseña"
+              labelPlacement="stacked"
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              autocomplete="current-password"
+              required
+            ></ion-input>
+            @if (loginError()) {
+              <ion-text color="danger">
+                <p role="alert">{{ loginError() }}</p>
+              </ion-text>
+            }
+            <ion-button
+              class="ion-margin-top"
+              expand="block"
+              type="submit"
+              [disabled]="signingIn()"
+            >
+              {{ signingIn() ? 'Accediendo...' : 'Entrar' }}
+            </ion-button>
+          </form>
+        </ion-card-content>
+      </ion-card>
+    </ion-content>
+  }
+</ion-app>

@@ -1,0 +1,39 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Generar informe PDF de modificaciones",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\jeffr\\.copilot\\session-state\\a0c09bb0-aa42-44f1-b155-9fce49337e29\\files\\generar_informe_modificaciones.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Regenerar informe PDF corregido",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\jeffr\\.copilot\\session-state\\a0c09bb0-aa42-44f1-b155-9fce49337e29\\files\\generar_informe_modificaciones.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Iniciar servidor de informes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"server",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
